@@ -1,0 +1,500 @@
+1. what are lambda expression?
+------------------------------
+ans:
+1.a lambda expression is simply a function without  a name
+2.it can be even be used as the parameter in the function
+3.facilate the functional programming and simplify the development greatly
+4.main use of the lambda expression is the functional programming and is to provide the an 
+implementation for the functional interface
+.................................................................
+syntex of the lambda expression:
+1)(parameters)->expression
+   or
+2)(parameters)->{statements;}
+.........................
+i)parameters :a lambda expression can contain zero or more parameters in parentheses
+ii)Arrow Token: the arrow tokens -> separate the parameters from the lambda body
+iii)Body: the lambda's body containds expressions or statements describing the method's functionality
+
+Here's a simple textual representation:
+  +------------+    +----+    +-----------------------+
+  | Parameters | -> | -> | -> | Body (expression/code) |
+  +------------+    +----+    +-----------------------+
+  
+  1)zero parameters::    ()->System.out.println("No Parameters");
+  2)one parameters(type infered)::  s->System.out.println(s);
+  3)multiple parameters::   (int x,int y)->x+y
+  4)single parameters:: a->a*a (no need for the return keyword)
+  5)Code Block :: (a,b)->{return a+b;} (multiple statement inside the braces)
+  
+................................................................................................
+1)lambda expression provides an implementation of the java 8 functional interface 
+2)an interface that has only one abstract method is called a  functional interface
+3)java provies an annotation @FunctionalInterfae, which is used to declare an interface as functional interface
+4)lambda expression are often used with functional interface in the java.util.function package  
+such as Predicate,Function,Consumer,Supplier
+5)lambda expression also commanly used in the Stream API for operations like filtering,mapping,and reducing
+------------------------------------------------------------------------------------------------
+programme-1:
+we are implementing the drawable interface using the lambda expression
+--------------------
+interface Drawable{
+   public void draw(int w);
+}
+public class lambda1{
+ public static void main(String[]args){
+ 
+ int width=10;
+ int breadth=20;
+ //with lambda
+    Drawable d=(int w)->{
+	System.out.println("Drawing:"+width);
+	} ;
+	d.draw(width);
+	
+//with lambda parameters
+Drawable d1=(int b)->{
+System.out.println("Drawing breadth:"+breadth);
+ };
+ }
+}
+============================================================================================
+programme-2: if the abstract method takes no parameters and return no value ,the lambda expression can be written with parentheses and a body.
+---------------
+interface Sayable{
+    public String say();
+}
+
+public class lambda2{
+public static void main(String[] args){
+
+Sayable s1= new Sayable(){
+@Override
+public String say(){
+return "hello,everyone";
+ }
+ };
+ s1.say();
+ // with lambda expression
+ Sayable s2=()->"hello friends";
+ s2.say();
+}
+}
+============================================================================================
+programme-3:if the abstract method takes a single parameters ,you can omit the parentheses around the parameters
+--------------
+interface Printable{
+voif print(String msg);
+}
+public class lambda3{
+public static void main(String[] args){
+
+//with lambda expression
+Printable p1=msg->System.out.println(msg);
+p1.print("print message to console......");
+
+ }
+}
+=============================================================================================
+programme-4:if the abstract method takes multiple parameters ,you must include parentheses around the parameter
+-------------
+interface Addable{
+int add(int a,int b);
+}
+public class lambda4{
+public static void main(String [] args){
+
+//multiple parameterin lambda expression
+Addable a1=(a,b)->(a+b);
+System.out.println(a1.add(10,20));
+
+//multiple parameters with data type in lambda expression
+Addable a2=(int a,int b)->(a+b);
+System.out.println(a2.add(100,200));
+}
+}
+=================================================================================================
+programme-5:if the body consists of the multiple statements you must include braces and use a return statement 
+------------
+interface IAvarage{
+double avg(int [] arr);
+}
+public class lambda5{
+public static void main(String args[]){
+ IAvarage  a1= (arr)->{
+   double sum=0;
+   int arrSize=arr.length;
+   System.out.println("array size:"+arrSize);
+   for(int i=0;i<arr.length;i++){
+   sum+=arr[i];
+   }
+   System.out.println("sum:"+sum);
+   return (sum/arrSize);
+ };
+ 
+ int arr[]={10,80,20,70,30,60,40,60};
+ System.out.println(a1.avg(arr));
+   }
+ }
+ ==================================================================================
+ programme-6:lambda expression to replace an anonymous class for implementing the Runnable interface in java
+ ------------
+ public class lambda6{
+ public static void main(String []args){
+ //without lambda ,Runnable  implementation  using anonymous class
+ Runnable r1= new Runnable{
+  @Override
+  public void run(){
+  System.out.println("runnable interface without using the lambda expression");;
+       }
+     };
+	 Thread t1=new Thread(r1);
+	 t1.start();
+	 
+// with lambda expression
+Runnable r2=()->System.out.println("runnable example with lambda expresssion");
+Thread t2=new Thread(r2);
+t2.start();
+   }
+ }
+ ===================================================================================
+ programme-7:java lambda expression Example with Comparator
+ ------------
+ import java.util.ArrayList;
+ import java.util.Collections;
+ import java.util.Comparator;
+ import java.util.List;
+ 
+ class Person{
+ 
+ private String name;
+ private int age;
+ 
+ public Person(String name,int age){
+     super();
+     this.name=name;
+     this.age=age;
+   }
+   
+   public String getName(){
+   return name;
+   }
+   
+   public void setName(String name){
+      this.name=name;
+   }
+   public int getAge(){
+   return age;
+   }
+   public void setAge(int age){
+    this.age=age;
+   }
+ }
+ 
+ public class ComparatorLambda{
+ public static void main(String []args){
+ List<Person> list=new ArrayList<Person>();
+ list.add(new Person("Narsing",24));
+ list.add(new Person("Manish",26));
+ list.add(new Person("Avinash",21);
+ list.add(new Person("Dinesh",23));
+ list.add(new Person("Ganesh",21));
+ 
+ //without lambda sort list by age---------------------------------------------------------------------
+ Comparator <Person> comp=new Comparator<Person>(){
+ 
+    @override
+    public int compare(Person p1,Person p2){
+    return p1.getAge()-p2.getAge();
+      }
+	};
+	
+	Collections.sort(list,comp);
+	
+	System.out.println("sort person by age in ascending order:");
+	for(Person p:list){
+	System.out.println("Person name:"+p.getName());
+	}
+
+//with lambda expression sort list by age-------------------------------------------------------------
+ Collections.sort(list,(Person p1,Person p2)->{
+ // return p1.getAge()-p2.getAge();// for ascending order
+ // return p2.getAge()-p1.getAge(); //for descending order
+ });	
+ 
+ 
+ //using the for each loop in java 8------------------------------------------------------------------
+ System.out.println("sort person by age in ascending orser:");
+ list.forEach((p)->System.out.println("Person name:"+p.getName()));
+
+   }
+ }
+ =================================================================================================================
+ Programme-8:iterate ArrayList with forEach() method +lambda expression example
+-----------
+import java.util.Arrays;
+import java.util.Iterator;
+import java.util.List;
+
+public class lambda8{
+public static void main(String [] args){
+
+List<String> li=Arrays.asList("C", "C++", "Core Java", "J2EE", "Spring", "Hibernate", "Python");
+
+//jdk-8 streaming example lambda expression--------------------------------------
+li.stream().forEach(p->print(p));
+  
+//jdk-8 streaming example method reference
+li.stream().forEach(lambda8::print);
+
+//jdk-8 for each with lambda
+li.forEach(p->print(p);
+
+//jdk-8 for each
+li.forEach(lambda8::print);
+
+  }
+  
+   //common method to print the course
+   private static void print(String a){
+   System.out.prinln("course name::"+a);
+  }  
+} 
+=====================================================================================================
+programme-9:iterate Hashset with forEach method + lambda Expression example
+-----------
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
+public class lambda9{
+public static void main(String ...args){
+
+Set<String> s1=new HashSet<String>();
+s1.add("java");
+s1.add("C");
+s1.add("C++");
+s1.add("Python");
+s1.add("Scala");
+
+//jdk-8 streaming example lambda expresssion
+s1.stream().forEach(p->print(p));
+
+//jdk8 streaming example method reference
+s1.stream().forEach(lambda9::print);
+
+//for each with lambda
+s1.forEach(p->print(p);
+
+//jdk for each
+s1.forEach(lambda9::print);
+
+
+
+ }
+ private  static void print(String s){
+ 
+ System.out.println("course name ::"+s);
+ }
+}
+======================================================================================================
+programme-10:iterate forEach()method+lambda expresssion example
+------------
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
+
+public class lambda10{
+public static void main(String []args){
+
+Map<Integer,String> m1=new HashMap<Integer,String>();
+m1.put(1,"C");
+m1.put(2,"C++");
+m1.put(3,"Java");
+m1.put(4,"Python");
+m1.put(5,"Scala");
+
+//jdk for each with lambda
+m1.forEach((k,v)->print(k,v));
+
+//jdk8 for each method reference
+m1.forEach(lambda10::print);
+
+ }
+ //common method to print map-key value
+ 
+ private stativ void print(Integer n,String s){
+ 
+ System.out.println("course no:"+n+" and course name:"+s);
+ }
+ 
+}
+=====================================================================================
+key points about lambda expression:
+----------------------------------
+1)SYNTEX SIMPLICITY: Syntex of the lambda expression is much more concise than using anonymous inner classes
+-------------------
+2)FUNCTIONAL INTERFACE:they are primarily to define the implementation of an abstract method define in the functional interface i.e
+an interface  with exactly one abstract method
+------------
+3)PARAMETERS AND BODY:structure of the lambda consists of a set of parameters ,an arrow-> and body of the lambda
+----------------------
+4)TYPE INFERENCE:type inference is determining the type of the parameters,allowing to skip declaring them
+----------------
+5)RETURN TYPE: if the body of the lambda consiste of the single expression ,the return type will be inferred and the return keyword is not needed
+------------
+6)NO ACCESS MODIFIER: lambda expression do not have any access modifiers or throw clause
+-------------
+7)LOCAL VARIABLE ACCESS: lambda can access final or effectively final local variable of the enclosing scope
+-----------------------
+8)PARALLEL EXECUTION SUPPORT:they support parallel processing like the streams
+-------------
+9)ENHANCED ITERATION:they can be used with new iteration methods provided by the Iterable interface
+ to make iteration on the collection with more concise
+--------------------------
+10) FUNCTIONAL PROGRAMMMING PARADIGM:support functional programmming styles and techniques
+-------------------------
+11)IMMUTABLE: variable used inside the lambda expression must be final or effectively final ,making them Immutable
+--------------------
+12)INTEROPERABILITY WITH SAM INTERFACE:lambda expression can be used whereever a Single Abstract Method(SAM) interface is expected
+------------------
+13)TARGET TYPING:the target type of the lambda expression is determining by the context in which the lambda is used
+----------------
+14)PERFORMANCE:lambda expression are often more performant than Anonymous classes since they are not compiled into separate classes
+---------------
+15)FUNCTIONAL METHOD REFERENCE:they can be used in the combination with the method reference to further simplify  code where method already exists to perform an operations
+-----------
+16)NO,THIS REFERENCE:inside the lambda expression ,this keyword refers to enclosing instance ,not lambda itself 
+==============================================================================================================================================
+
+
+Q2) WHAT IS STREAM API
+===>
+ 1)a steam is the sequenc of the element supporting operations like filtering,mapping, and reducing
+ 2)stream do not modify the original collections ,insted they create a new transformation version
+ 
+ >support functional programming (using lambdas)
+ >lazy evaluations(process elements only when needed)
+ >parallel execution(parallelStream())
+ >works with Collections .arrays,files,i/of
+ >traditional loops atreams enables lazy evaluation,parallel execution ,and concise code but  stream API
+ provides functional and declarative way to process collection effeciently
+ -----------------------------------------------------------------
+ 1)filtering and sorting the list (E-commerce example)
+ in an e-commerce application we may need to filter product by price and sort them by name.
+ =======
+ example-1:filter product cheaper than $500 and sort by name 
+========
+import java.util.*;
+import java.util.stream.Collectors;
+
+class Product{
+
+private String name;
+private double price;
+
+   public Product(String name,double price){ 
+          this.name=name;
+          this.price=price;
+  }
+ public String getName(){return name;}
+ public double getPrice(){return price}
+ 
+ @overridepublic String toString(){
+        return name+"- ₹"+price;
+           }
+}
+
+
+ public class StreamApiExample{
+ public static void main(String []args){
+ 
+ List<Product> li=Arrays.asList(new product("Laptop",70000),
+                                new Product("Mouse",499),
+								new Product("Keyboard",999),
+								new Product("Monitors",5000)
+								);
+//1).in an e-commerce application,we may need to filter product by price and sort by name 						
+List<Product> filteredProduct=	li.stream().filter(p->p.getPrice>500).sorted(Comparator.comparing(Product::getName)).collect(Collectors.toList());					
+   filteredProduct.forEach(System.out::println);
+    
+..................................................................................................................................... 
+ //2).converting list of object to a list string
+ //many application require extracting specified fields from object and storing them separately
+ //Example :extracting Product names from list
+ List<Strung> productNames=li.stream().map(Product::getName)//extrcat names
+ .collect(Collectors.toList());
+ //map() to extract specific fields from object 
+ System.out.println(productNames);
+ 
+ ....................................................................................................................................
+ //3.aggregating data (Summing values in finanace apps)
+ //example:sum of all product prices:mapToDouble() and sum() for aggregating numericals value
+ double totalCost=li.stream().mapToDouble(Product::getPrice).sum();
+ System.out.println("Total Cost:₹"+totalCost);
+ 
+ .........................................................................................................................
+ //4.finding Max and Min values(Finding the most expensive product)
+ //stream API  can be used to  find the highest and lowest values effeciently
+ //finding the most expensive product,use max() and min() to find extreme values in collection
+ 
+ Optional<Product> expensiveProduct=li.stream()
+             .               max(Comparator.comparing(Product::getPrice));		
+	System.out.printl(expensiveProduct.get()); 
+	
+................................................................................................................	
+//5.removing the Duplicate from a list or products use distinct() to remove duplicate
+
+ List<Product>uniqueProductNames= li.stream().map(Product::getName)
+                               .distinct().collect(Collectors.toList());
+							   
+			System.out.println(uniqueProductNames);				   
+							 
+   }
+  
+ }
+ -------------------------------------------------------------------------------------------
+ 6)Grouping data by department(categorizing employees by department)
+ --------
+ import java.util.stream.Collectors;
+ 
+ class Employee{
+ 
+ private String name;
+ private String department;
+ 
+  public Employee(String name,String department){
+                   this.name=name;
+                   this.department=department;
+  }
+  public String getDepartment(){return department;}
+  public String getName(){return name;}
+ }
+ 
+ List<Employee> employees = Arrays.asList(
+        new Employee("Raj", "IT"),
+        new Employee("Priya", "HR"),
+        new Employee("Amit", "IT"),
+        new Employee("Neha", "Finance")
+);
+
+Map<String,List<Employee>> employeeByDept=employees.stream()
+                            .collect(Collectors.groupingBy(Employee::getDepartment)); 
+							
+		System.out.println(employeesByDept);
+
+.......................................................................................................
+........................................................................................................
+		
+//processing the large data in parallel (performance optimization)
+List<Integer> numbers=Array.asList(1,2,3,4,5);
+
+//Use parallelStream() to speed up execution on multi-core processors.
+numbers.parallelStream().forEach(n->System.out.println(Thread.currentThread(),getName()+"-"+n));		
+		
+
+//finding the first expensive product above 50000,returing the first match of the given condition
+Optional<Product> expensiveProduct=product.stream()
+                                   .filter(p->p.getPrice()).findFirst();
+------------------------------------------------------------------------------------------------------------------
+								   
+		
